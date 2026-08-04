@@ -1,0 +1,27 @@
+version: '3.9'
+
+services:
+  potatify:
+    build: .
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    volumes:
+      - potatify_uploads:/tmp/uploads
+      - potatify_converted:/tmp/converted
+    environment:
+      - NODE_ENV=${NODE_ENV:-production}
+      - PORT=${PORT:-3000}
+      - UPLOAD_DIR=${UPLOAD_DIR:-/tmp/uploads}
+      - CONVERT_DIR=${CONVERT_DIR:-/tmp/converted}
+      - OUTPUT_TTL_MS=${OUTPUT_TTL_MS:-300000}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:${PORT:-3000}/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  potatify_uploads:
+  potatify_converted:

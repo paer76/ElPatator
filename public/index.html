@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Le Patator</title>
+
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.json" />
+
+  <meta name="theme-color" content="#030312" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Le Patator" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="msapplication-TileColor" content="#030312" />
+
+  <!-- Y2K / PS2 font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Three.js -->
+  <script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script>
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Loader ────────────────────────────────────────────────────────── -->
+  <div id="loader">
+    <div class="loader-title">Le Patator</div>
+    <div class="loader-sub">Loading...</div>
+  </div>
+
+  <!-- ── Header ────────────────────────────────────────────────────────── -->
+  <header>
+    <h1 class="title">Le Patator</h1>
+    <button id="luchador-toggle" onclick="window.ElPatatorSkin && window.ElPatatorSkin.toggle()">EL PATATOR</button>
+    <div class="quality-select" id="quality-select">
+      <button class="quality-label" id="quality-label" aria-haspopup="listbox" aria-expanded="false">
+        <span id="quality-label-text">480p · CRISPY</span>
+        <span class="quality-arrow">▼</span>
+      </button>
+      <ul class="quality-menu" id="quality-menu" role="listbox">
+        <li class="quality-header">RESOLUTION</li>
+        <li class="quality-opt" data-res="80"  role="option">80p  <span class="q-preset">· PEEL</span></li>
+        <li class="quality-opt" data-res="120" role="option">120p <span class="q-preset">· SPUD</span></li>
+        <li class="quality-opt" data-res="240" role="option">240p <span class="q-preset">· MASH</span></li>
+        <li class="quality-opt" data-res="360" role="option">360p <span class="q-preset">· BAKED</span></li>
+        <li class="quality-opt active" data-res="480" role="option">480p <span class="q-preset">· CRISPY</span></li>
+        <li class="quality-header quality-header--size">FILE SIZE</li>
+        <li class="quality-opt quality-opt--size" data-res="size30"  role="option">&lt; 30 MB  <span class="q-preset">· POCKET</span></li>
+        <li class="quality-opt quality-opt--size" data-res="size50"  role="option">&lt; 50 MB  <span class="q-preset">· SNACK</span></li>
+        <li class="quality-opt quality-opt--size" data-res="size100" role="option">&lt; 100 MB <span class="q-preset">· MEAL</span></li>
+        <li class="quality-opt quality-opt--size" data-res="size700" role="option">&lt; 700 MB <span class="q-preset">· FEAST</span></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ── Drop Zone ─────────────────────────────────────────────────────── -->
+  <main id="drop-zone" class="drop-zone">
+
+    <!-- Speech bubble -->
+    <div class="bubble-wrap" id="bubble-wrap">
+      <div class="bubble" id="bubble">
+        <div class="bubble-text-wrap">
+          <span class="bubble-dark"  id="bubble-dark">Processing...</span>
+          <span class="bubble-green" id="bubble-green">Processing...</span>
+        </div>
+        <div class="bubble-pct" id="bubble-pct">0%</div>
+      </div>
+      <div class="bubble-tail"></div>
+    </div>
+
+    <!-- Three.js canvas -->
+    <canvas id="avatar-canvas"></canvas>
+
+    <!-- Drop hint -->
+    <div class="drop-hint" id="drop-hint">
+      <p>Drop your video here</p>
+      <p class="hint-sub">or</p>
+      <button class="btn" id="choose-btn">Choose file</button>
+      <p class="hint-formats">MP4 · MOV · AVI · MKV · WEBM · WMV · FLV</p>
+    </div>
+
+    <!-- Hidden file input -->
+    <input type="file" id="file-input" accept="video/*" hidden />
+  </main>
+
+  <!-- ── Status strip ──────────────────────────────────────────────────── -->
+  <footer id="status-strip" class="status-strip hidden">
+    <span id="status-text"></span>
+  </footer>
+
+  <!-- backdrop for mobile quality-menu slide-in -->
+  <div id="quality-backdrop"></div>
+
+  <!-- Credit -->
+  <a class="credit-link" href="https://www.linkedin.com/in/antoine-evray/" target="_blank" rel="noopener noreferrer">made by Antoine Evray</a>
+
+  <script src="app.js"></script>
+  <script src="ElPatatorSkin.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
